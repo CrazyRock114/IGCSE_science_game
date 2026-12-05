@@ -42,6 +42,25 @@ For a complete WebGL and interface test, start the isolated QA preview with `POR
 
 Run `npm run build` before the [practical checks](http://127.0.0.1:4174/__qa/round2). The mixed-version cases use that build and a temporary build of Git commit `c921a82` on the same QA origin. Run the three suites one at a time. [Mission and save checks](http://127.0.0.1:4174/__qa/round1) · [Reservoir checks](http://127.0.0.1:4174/__qa/round3)
 
+### Keyboard rehearsal check
+
+Build the site and start the isolated preview in one terminal.
+
+```sh
+npm run build
+PORT=4194 npm run preview
+```
+
+From a second terminal, install the browser test tools locally and run the rehearsal.
+
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node scripts/keyboard-rehearsal-browser-check.mjs
+```
+
+Use `PLAYWRIGHT_MODULE` for an existing Playwright installation at an absolute module path and `CHROMIUM_CHANNEL=chrome` for installed Chrome. Pass a loopback preview URL as the first argument to use a different port. The check uses native keyboard events in one fresh 390 × 844 profile with WebGL disabled. It reports browser version, layout, station results and saved completion and XP after refresh. Physical classroom hardware checks are separate.
+
 ## Implementation
 
 The interface is plain HTML, CSS and JavaScript. Three.js renders the laboratory models and OrbitControls provides the camera. Curriculum modules define scenarios, model inputs and readings, conclusion questions, cross-mission connections and objective references. There is no server-side account or external runtime asset dependency.
